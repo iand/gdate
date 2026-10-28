@@ -471,3 +471,21 @@ func TestSortsBeforeWithStartOfYear(t *testing.T) {
 		})
 	}
 }
+
+func TestPreciseOccurrence(t *testing.T) {
+	testCases := []struct {
+		date *Precise
+		want string
+	}{
+		{date: &Precise{C: Gregorian, Y: 1627, M: 6, D: 10}, want: "on 10 Jun 1627"},
+		{date: &Precise{C: Julian25Mar, Y: 1630, M: 2, D: 28}, want: "on 28 Feb 1630/31"},
+	}
+
+	for _, tc := range testCases {
+		t.Run(tc.want, func(t *testing.T) {
+			if got := tc.date.Occurrence(); got != tc.want {
+				t.Errorf("got %q, want %q", got, tc.want)
+			}
+		})
+	}
+}

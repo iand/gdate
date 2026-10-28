@@ -112,7 +112,7 @@ func (p *Precise) String() string {
 }
 
 func (p *Precise) Occurrence() string {
-	return fmt.Sprintf("on %d %s, %s", p.D, shortMonthNames[p.M], p.C.FmtYear(p.Y, p.M, p.D))
+	return fmt.Sprintf("on %d %s %s", p.D, shortMonthNames[p.M], p.C.FmtYear(p.Y, p.M, p.D))
 }
 
 func (p *Precise) Year() int {
