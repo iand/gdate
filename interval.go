@@ -143,7 +143,7 @@ func (p *PreciseInterval) Rough() string {
 		if p.D > 27 {
 			return "nearly " + pluralise(p.M+1, "month")
 		}
-		return pluralise(p.M+1, "month")
+		return pluralise(p.M, "month")
 	}
 	return pluralise(p.D, "day")
 }

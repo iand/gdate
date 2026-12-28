@@ -94,3 +94,20 @@ func TestIntervalBetween(t *testing.T) {
 		})
 	}
 }
+
+func TestPreciseIntervalRough(t *testing.T) {
+	testCases := []struct {
+		in   PreciseInterval
+		want string
+	}{
+		{PreciseInterval{M: 1}, "1 month"},
+		{PreciseInterval{M: 2, D: 27}, "2 months"},
+		{PreciseInterval{M: 2, D: 28}, "nearly 3 months"},
+	}
+
+	for _, tc := range testCases {
+		if got := tc.in.Rough(); got != tc.want {
+			t.Errorf("%+v.Rough() = %q, want %q", tc.in, got, tc.want)
+		}
+	}
+}
